@@ -15,8 +15,6 @@ const nextConfig = {
         ignoreDuringBuilds: process.env.NEXT_PUBLIC_NODE_ENV !== 'development',
     },
 
-    swcMinify: true,
-    
     webpack: (config,options) => {
         config.experiments = {
             asyncWebAssembly: true,
@@ -30,6 +28,8 @@ const withPWA = async () => {
     const nextPWA = (await import('next-pwa')).default;
     return nextPWA({
         dest: 'public',
+        // Next.js 15 emits this manifest but does not serve it to the service worker.
+        buildExcludes: [/dynamic-css-manifest\.json$/],
         disable: process.env.NEXT_PUBLIC_NODE_ENV === 'development',
         register: true,
     });
